@@ -4,7 +4,7 @@
     "name": "context-usage",
     "repo": "T-AI-Labs/claude-code-mods",
     "path": "context-usage",
-    "commit": "18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba",
+    "commit": "e9584c75cffa4949543bdeadc3274e1a63a774f8",
     "marketplace": "T-AI-Labs",
     "license": "MIT",
     "category": "cost",
@@ -16,8 +16,8 @@
       "Your 5-hour and weekly limits, with the time until each resets"
     ],
     "images": [
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba/.docs/context-usage-terminal.svg",
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba/.docs/context-usage.svg"
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-usage-terminal.svg",
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-usage.svg"
     ],
     "own": true
   },
@@ -26,7 +26,7 @@
     "name": "context-meter",
     "repo": "T-AI-Labs/claude-code-mods",
     "path": "context-meter",
-    "commit": "18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba",
+    "commit": "e9584c75cffa4949543bdeadc3274e1a63a774f8",
     "marketplace": "T-AI-Labs",
     "license": "MIT",
     "category": "cost",
@@ -38,8 +38,8 @@
       "Compact and Clear one click away"
     ],
     "images": [
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba/.docs/context-meter-terminal.svg",
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/18ddd8cbc1ccc94e1be6c8ac037ba0e662598eba/.docs/context-meter.svg"
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-meter-terminal.svg",
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-meter.svg"
     ],
     "own": true
   },
