@@ -4,7 +4,7 @@
     "name": "context-usage",
     "repo": "T-AI-Labs/claude-code-mods",
     "path": "context-usage",
-    "commit": "3f4f82709f1e206c89bf1eb7571f7222bcf2981e",
+    "commit": "e9584c75cffa4949543bdeadc3274e1a63a774f8",
     "marketplace": "T-AI-Labs",
     "license": "MIT",
     "category": "cost",
@@ -12,12 +12,12 @@
     "where": "Above the prompt",
     "benefits": [
       "Context fill at a glance, with Compact and Clear one click away",
-      "An auto-compact threshold you pick from a dropdown",
+      "Claude Code's auto-compact window, set from a dropdown",
       "Your 5-hour and weekly limits, with the time until each resets"
     ],
     "images": [
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/3f4f82709f1e206c89bf1eb7571f7222bcf2981e/.docs/context-usage-terminal.svg",
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/3f4f82709f1e206c89bf1eb7571f7222bcf2981e/.docs/context-usage.svg"
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-usage-terminal.svg",
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-usage.svg"
     ],
     "own": true
   },
@@ -26,20 +26,20 @@
     "name": "context-meter",
     "repo": "T-AI-Labs/claude-code-mods",
     "path": "context-meter",
-    "commit": "3f4f82709f1e206c89bf1eb7571f7222bcf2981e",
+    "commit": "e9584c75cffa4949543bdeadc3274e1a63a774f8",
     "marketplace": "T-AI-Labs",
     "license": "MIT",
     "category": "cost",
-    "tagline": "Watch the context fill and compact at the point you pick.",
+    "tagline": "Watch how close the context is to auto-compaction.",
     "where": "Above the prompt",
     "benefits": [
-      "Context fill against the auto-compact threshold, yellow and red as it nears",
-      "An Auto dropdown: Off, 97, 90, 70, 60 or 50 %",
+      "Context fill against Claude Code's auto-compact window, yellow and red as it nears",
+      "An Auto dropdown that sets the window: Default or 200k up to the model's limit",
       "Compact and Clear one click away"
     ],
     "images": [
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/3f4f82709f1e206c89bf1eb7571f7222bcf2981e/.docs/context-meter-terminal.svg",
-      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/3f4f82709f1e206c89bf1eb7571f7222bcf2981e/.docs/context-meter.svg"
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-meter-terminal.svg",
+      "https://raw.githubusercontent.com/T-AI-Labs/claude-code-mods/e9584c75cffa4949543bdeadc3274e1a63a774f8/.docs/context-meter.svg"
     ],
     "own": true
   },
