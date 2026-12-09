@@ -2,8 +2,8 @@ name: Bump pinned commits
 
 on:
   schedule:
-    # Monday, before the weekly test run at 05:17.
-    - cron: "11 4 * * 1"
+    # Every night, before the nightly publish at 02:43.
+    - cron: "11 1 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -15,13 +15,75 @@ concurrency:
 jobs:
   bump:
     runs-on: ubuntu-latest
-    # Runs no mod code: it only reads the GitHub API and HEAD-checks URLs, so it may write.
+    # Runs no mod code: it only reads the GitHub API and HEAD-checks URLs.
+    permissions:
+      contents: read
+    outputs:
+      count: ${{ steps.bump.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find each mod's newest commit
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/bump.mjs results/candidates.json results/bump.md
+          cat results/bump.md >> "$GITHUB_STEP_SUMMARY"
+          echo "count=$(jq length results/candidates.json)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.bump.outputs.count != '0'
+        with:
+          name: candidates
+          path: results/candidates.json
+
+  test:
+    needs: bump
+    if: needs.bump.outputs.count != '0'
+    runs-on: ubuntu-latest
+    # This job runs third-party mod tests, so it holds no secrets and a read-only token.
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidates
+          path: results
+
+      - name: Install Claude Code
+        run: npm install --global @anthropic-ai/claude-code@latest
+
+      - name: Validate and test each mod at its newest commit
+        run: node scripts/check.mjs results/tested.json results/candidates.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested
+          path: results/tested.json
+
+  pin:
+    needs: test
+    runs-on: ubuntu-latest
+    # Runs no mod code: it only reads the test results, so it may write.
     permissions:
       contents: write
-      pull-requests: write
       actions: write
-    env:
-      BRANCH: auto/bump-pinned-commits
     steps:
       - uses: actions/checkout@v4
 
@@ -29,35 +91,29 @@ jobs:
         with:
           node-version: 22
 
-      - name: Move each mod to its newest commit
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/bump.mjs results/bump.md
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "{candidates,tested}"
+          merge-multiple: true
+          path: results
 
-      - name: Keep one bump pull request at most
+      - name: Pin each mod that passed to its newest commit
+        run: |
+          node scripts/pin.mjs results/candidates.json results/tested.json results/pin.md
+          cat results/pin.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push the new pins and publish them
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-
-          if git diff --quiet -- data/mods.json; then
-            if [ -n "$open" ]; then
-              gh pr close "$open" --delete-branch --comment "Every mod is on its newest commit again, so this pull request is no longer needed."
-            fi
-            exit 0
-          fi
+          git diff --quiet -- data/mods.json && exit 0
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$BRANCH"
-          git commit -q -am "Pin mods to their newest commits"
-          git push -q --force origin "$BRANCH"
+          { echo "Pin mods to their newest tested commits"; echo; cat results/pin.md; } > results/message.md
+          git commit -q -F results/message.md -- data/mods.json
+          git pull -q --rebase
+          git push -q
 
-          if [ -n "$open" ]; then
-            gh pr edit "$open" --body-file results/bump.md
-          else
-            gh pr create --base main --head "$BRANCH" --title "Pin mods to their newest commits" --body-file results/bump.md
-          fi
-
-          # A push made with this token starts no workflow, but a dispatch does: test the new commits on the branch.
-          gh workflow run check.yml --ref "$BRANCH"
+          # A push made with this token starts no workflow, but a dispatch does.
+          gh workflow run check.yml --ref main

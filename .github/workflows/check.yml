@@ -46,18 +46,20 @@ jobs:
     needs: check
     if: ${{ !cancelled() && contains(fromJSON('["success", "skipped"]'), needs.check.result) && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    # Runs no mod code, so it may write back data/history.json, the star snapshots growth is measured from.
     permissions:
       actions: read
-      contents: read
+      contents: write
       pages: write
       id-token: write
+    concurrency:
+      group: publish
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
 
       - uses: actions/download-artifact@v4
         if: needs.check.result == 'success'
@@ -83,6 +85,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/stats.mjs results/stats.json
+
+      - name: Keep the star snapshots
+        run: |
+          git diff --quiet -- data/history.json && exit 0
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git commit -q -m "Update star snapshots"
+          git pull -q --rebase
+          git push -q
 
       - name: Check that each mod's images and links still exist
         run: node scripts/links.mjs results/links.json

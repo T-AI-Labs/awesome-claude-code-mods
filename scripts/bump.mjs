@@ -5,7 +5,7 @@ const API = 'https://api.github.com'
 // The compare API lists at most this many files; at the cap a change in the mod's folder cannot be ruled out.
 const FILE_CAP = 300
 
-const [summaryPath = 'results/bump.md'] = process.argv.slice(2)
+const [candidatesPath = 'results/candidates.json', summaryPath = 'results/bump.md'] = process.argv.slice(2)
 const mods = JSON.parse(readFileSync('data/mods.json', 'utf8'))
 const headers = {
   accept: 'application/vnd.github+json',
@@ -75,13 +75,12 @@ const urlsOf = mod => [
 
 const bumped = []
 const held = []
-const next = []
+const candidates = []
 
 for (const mod of mods) {
   const head = await headOf(mod.repo)
 
   if (head === null || head === mod.commit) {
-    next.push(mod)
     continue
   }
 
@@ -89,14 +88,12 @@ for (const mod of mods) {
 
   if (compare === null || compare.status === 'behind' || compare.status === 'diverged') {
     held.push(`**${mod.name}**: the pinned commit \`${mod.commit.slice(0, 7)}\` is not behind \`${head.slice(0, 7)}\` on the default branch (${compare?.status ?? 'no comparison'}).`)
-    next.push(mod)
     continue
   }
 
   const files = (compare.files ?? []).map(file => file.filename)
 
   if (files.length < FILE_CAP && !touches(mod, files)) {
-    next.push(mod)
     continue
   }
 
@@ -106,27 +103,21 @@ for (const mod of mods) {
 
   if (missing.length > 0) {
     held.push(`**${mod.name}**: \`${head.slice(0, 7)}\` lacks ${missing.join(', ')}, so it stays on \`${mod.commit.slice(0, 7)}\`.`)
-    next.push(mod)
     continue
   }
 
   bumped.push(`**${mod.name}** (${mod.repo}): \`${mod.commit.slice(0, 7)}\` → \`${head.slice(0, 7)}\`, [${compare.total_commits} commits](https://github.com/${mod.repo}/compare/${mod.commit}...${head})`)
-  next.push(candidate)
+  candidates.push(candidate)
 }
 
-writeFileSync('data/mods.json', `${JSON.stringify(next, null, 2)}\n`)
+mkdirSync(dirname(candidatesPath), { recursive: true })
+writeFileSync(candidatesPath, `${JSON.stringify(candidates, null, 2)}\n`)
 
 const summary = [
-  'Moves each mod whose folder, images or license changed on its default branch to that branch\'s newest commit. The check workflow tests the new commits on this branch before anything is merged.',
-  '',
-  bumped.length === 0 ? 'No mod has a newer commit.' : `### Newer commits\n\n${bumped.map(line => `- ${line}`).join('\n')}`,
+  bumped.length === 0 ? 'No mod has a newer commit.' : `### Newer commits to test\n\n${bumped.map(line => `- ${line}`).join('\n')}`,
   ...(held.length === 0 ? [] : ['', `### Left as they are\n\n${held.map(line => `- ${line}`).join('\n')}`]),
-  '',
-  'Taglines, benefits and the choice of images stay as they were: check them against the new versions before merging.',
-  '',
-  'This workflow keeps one pull request open at most: each run replaces this one, and closes it once every mod is current.',
 ].join('\n')
 
 mkdirSync(dirname(summaryPath), { recursive: true })
 writeFileSync(summaryPath, `${summary}\n`)
-console.log(`${bumped.length} of ${mods.length} mods moved to a newer commit, ${held.length} held back`)
+console.log(`${bumped.length} of ${mods.length} mods have a newer commit to test, ${held.length} held back`)
