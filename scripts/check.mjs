@@ -11,8 +11,8 @@ const NETWORK_CALLS = /^\$\.http\./
 const COMMAND_CALLS = /^\$\.(process\.|shell\.)/
 const FILE_WRITE_CALLS = /^\$\.fs\.(write|append|delete|remove|mkdir|rename|copy)/
 
-const [outPath = 'results.json'] = process.argv.slice(2)
-const mods = JSON.parse(readFileSync(new URL('../data/mods.json', import.meta.url), 'utf8'))
+const [outPath = 'results.json', modsPath = new URL('../data/mods.json', import.meta.url)] = process.argv.slice(2)
+const mods = JSON.parse(readFileSync(modsPath, 'utf8'))
 
 const run = (command, args, options = {}) =>
   spawnSync(command, args, { encoding: 'utf8', maxBuffer: OUTPUT_LIMIT, shell: process.platform === 'win32', ...options })

@@ -83,12 +83,13 @@ const ageOf = date => {
 }
 
 const statsOf = mod => {
-  const { stars = null, updatedAt = null } = mod.stats ?? {}
+  const { stars = null, growth = null, updatedAt = null } = mod.stats ?? {}
 
   if (stars === null && updatedAt === null) return null
 
   return el('span', { class: 'stats' },
     stars === null ? null : el('span', { title: 'Stars of the whole repository', 'aria-label': `${stars} stars` }, '★ ', el('b', {}, compact.format(stars))),
+    growth?.gained > 0 ? el('span', { class: 'growth', title: `Stars the repository gained since ${new Date(growth.since).toLocaleDateString('en', { dateStyle: 'long' })}` }, `+${compact.format(growth.gained)} in ${growth.days} days`) : null,
     updatedAt === null ? null : el('span', { title: new Date(updatedAt).toLocaleDateString('en', { dateStyle: 'long' }) }, `Updated ${ageOf(updatedAt)}`),
   )
 }
@@ -196,10 +197,13 @@ const renderChips = () => {
   )
 }
 
+const growthRateOf = mod => (mod.stats?.growth ? mod.stats.growth.gained / mod.stats.growth.days : -1)
+
 const SORTS = {
   picks: () => 0,
   name: (a, b) => a.name.localeCompare(b.name),
   stars: (a, b) => (b.stats?.stars ?? -1) - (a.stats?.stars ?? -1),
+  growth: (a, b) => growthRateOf(b) - growthRateOf(a) || (b.stats?.stars ?? -1) - (a.stats?.stars ?? -1),
   updated: (a, b) => new Date(b.stats?.updatedAt ?? 0) - new Date(a.stats?.updatedAt ?? 0),
 }
 

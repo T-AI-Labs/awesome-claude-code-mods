@@ -25,9 +25,10 @@ const sourceOf = mod => `https://github.com/${mod.repo}/tree/${mod.commit}${mod.
 const licenseOf = mod => `https://github.com/${mod.repo}/blob/${mod.commit}/${mod.licenseFile ?? 'LICENSE'}`
 const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 const longDate = date => new Date(date).toLocaleDateString('en', { dateStyle: 'medium' })
-const statsOf = ({ stats: { stars = null, updatedAt = null } = {} }) =>
+const statsOf = ({ stats: { stars = null, growth = null, updatedAt = null } = {} }) =>
   [
     stars === null ? null : `<span title="Stars of the whole repository">★ <b>${compact.format(stars)}</b></span>`,
+    growth?.gained > 0 ? `<span class="growth" title="Stars the repository gained since ${longDate(growth.since)}">+${compact.format(growth.gained)} in ${growth.days} days</span>` : null,
     updatedAt === null ? null : `<span>Updated ${longDate(updatedAt)}</span>`,
   ]
     .filter(Boolean)
