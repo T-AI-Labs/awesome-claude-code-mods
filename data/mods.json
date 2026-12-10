@@ -174,7 +174,7 @@
     "name": "ccswap",
     "repo": "errhythm/ccswap",
     "path": "mod",
-    "commit": "ad06421e27374fe4fab8bc70797b979b670bbb16",
+    "commit": "cf2d4be6368adf97d8d619866ae4804732a03720",
     "marketplace": "ccswap",
     "license": "MIT",
     "category": "cost",
@@ -186,7 +186,7 @@
       "A quota band above the prompt"
     ],
     "images": [
-      "https://raw.githubusercontent.com/errhythm/ccswap/ad06421e27374fe4fab8bc70797b979b670bbb16/assets/mod-pane-claude.png"
+      "https://raw.githubusercontent.com/errhythm/ccswap/cf2d4be6368adf97d8d619866ae4804732a03720/assets/mod-pane-claude.png"
     ]
   },
   {
@@ -216,7 +216,7 @@
     "name": "filetree",
     "repo": "data-goblin/claude-code-filetree",
     "path": ".",
-    "commit": "d7f49f9f4093ae4aca78ce33941a62e5a0cf42c1",
+    "commit": "db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75",
     "marketplace": "claude-code-filetree",
     "license": "MIT",
     "category": "overview",
@@ -227,9 +227,9 @@
       "Shows where in the files the work happens"
     ],
     "images": [
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/d7f49f9f4093ae4aca78ce33941a62e5a0cf42c1/media/filetree-shimmer.gif",
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/d7f49f9f4093ae4aca78ce33941a62e5a0cf42c1/docs/media/preview.gif",
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/d7f49f9f4093ae4aca78ce33941a62e5a0cf42c1/docs/media/treemap.gif"
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/media/filetree-shimmer.gif",
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/docs/media/preview.gif",
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/docs/media/treemap.gif"
     ]
   },
   {
@@ -601,7 +601,7 @@
     "name": "brewmod-reminders",
     "repo": "kochetkov-ma/claude-brewcode",
     "path": "brewmod-reminders",
-    "commit": "7b8dabc2d4b0734338da6125e85aa8d1d1e261aa",
+    "commit": "987ef774da61f5e196cc359bcf5118179c91e8a3",
     "marketplace": "claude-brewcode",
     "license": "MIT",
     "category": "flow",
@@ -613,7 +613,7 @@
       "Nothing runs unasked"
     ],
     "images": [
-      "https://raw.githubusercontent.com/kochetkov-ma/claude-brewcode/7b8dabc2d4b0734338da6125e85aa8d1d1e261aa/assets/brewmods/reminders.gif"
+      "https://raw.githubusercontent.com/kochetkov-ma/claude-brewcode/987ef774da61f5e196cc359bcf5118179c91e8a3/assets/brewmods/reminders.gif"
     ]
   },
   {
