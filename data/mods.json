@@ -331,7 +331,7 @@
     "name": "secret-box",
     "repo": "ray-amjad/claude-code-mods",
     "path": "plugins/secret-box",
-    "commit": "d0e729f92483510a012c89dc9297c73fef0e1831",
+    "commit": "f38c8e6abea3626aab538c88e6e23c50caa9c063",
     "marketplace": "claude-code-mods",
     "license": "MIT",
     "category": "safety",
@@ -343,9 +343,9 @@
       "Committing .env is refused"
     ],
     "images": [
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/secret-box/screenshot.png",
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/secret-box/images/use.png",
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/secret-box/images/guard.png"
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/secret-box/screenshot.png",
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/secret-box/images/use.png",
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/secret-box/images/guard.png"
     ]
   },
   {
@@ -353,7 +353,7 @@
     "name": "transcript-redactor",
     "repo": "ray-amjad/claude-code-mods",
     "path": "plugins/transcript-redactor",
-    "commit": "d0e729f92483510a012c89dc9297c73fef0e1831",
+    "commit": "f38c8e6abea3626aab538c88e6e23c50caa9c063",
     "marketplace": "claude-code-mods",
     "license": "MIT",
     "category": "safety",
@@ -364,9 +364,9 @@
       "Puts the real value back when a tool call needs it"
     ],
     "images": [
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/transcript-redactor/screenshot.png",
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/transcript-redactor/images/round-trip.png",
-      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/d0e729f92483510a012c89dc9297c73fef0e1831/plugins/transcript-redactor/images/hidden-kept.png"
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/transcript-redactor/screenshot.png",
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/transcript-redactor/images/round-trip.png",
+      "https://raw.githubusercontent.com/ray-amjad/claude-code-mods/f38c8e6abea3626aab538c88e6e23c50caa9c063/plugins/transcript-redactor/images/hidden-kept.png"
     ]
   },
   {
@@ -601,7 +601,7 @@
     "name": "brewmod-reminders",
     "repo": "kochetkov-ma/claude-brewcode",
     "path": "brewmod-reminders",
-    "commit": "987ef774da61f5e196cc359bcf5118179c91e8a3",
+    "commit": "ae24aad97822d50afc9c095f2093325cc4dca2d6",
     "marketplace": "claude-brewcode",
     "license": "MIT",
     "category": "flow",
@@ -613,7 +613,7 @@
       "Nothing runs unasked"
     ],
     "images": [
-      "https://raw.githubusercontent.com/kochetkov-ma/claude-brewcode/987ef774da61f5e196cc359bcf5118179c91e8a3/assets/brewmods/reminders.gif"
+      "https://raw.githubusercontent.com/kochetkov-ma/claude-brewcode/ae24aad97822d50afc9c095f2093325cc4dca2d6/assets/brewmods/reminders.gif"
     ]
   },
   {
@@ -643,7 +643,7 @@
     "name": "hal-grammar-check",
     "repo": "vinta/hal-9000",
     "path": "plugins/hal-grammar-check",
-    "commit": "6253eba628756477719f8bdf766aa74cddb19f5c",
+    "commit": "19cad08e447242107f8915184695945977db7b6e",
     "marketplace": "hal-9000",
     "license": "MIT",
     "category": "flow",
@@ -1388,7 +1388,7 @@
     "name": "figures",
     "repo": "natsukium/claude-code-figures-plugin",
     "path": ".",
-    "commit": "475910f9bac61dd8dea3ca08bd60a2aed80c6665",
+    "commit": "7c542ad7a227af34259b35c366cae27327090ed1",
     "marketplace": "figures",
     "license": "Apache-2.0",
     "category": "read",
@@ -1399,8 +1399,8 @@
       "Works in kitty-graphics terminals"
     ],
     "images": [
-      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/475910f9bac61dd8dea3ca08bd60a2aed80c6665/docs/demo.png",
-      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/475910f9bac61dd8dea3ca08bd60a2aed80c6665/docs/figures-pane.png"
+      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/7c542ad7a227af34259b35c366cae27327090ed1/docs/demo.png",
+      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/7c542ad7a227af34259b35c366cae27327090ed1/docs/figures-pane.png"
     ]
   },
   {
