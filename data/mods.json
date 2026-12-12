@@ -216,7 +216,7 @@
     "name": "filetree",
     "repo": "data-goblin/claude-code-filetree",
     "path": ".",
-    "commit": "db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75",
+    "commit": "487f327b157b05ec1b13d1d42062314a9a950dce",
     "marketplace": "claude-code-filetree",
     "license": "MIT",
     "category": "overview",
@@ -227,9 +227,9 @@
       "Shows where in the files the work happens"
     ],
     "images": [
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/media/filetree-shimmer.gif",
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/docs/media/preview.gif",
-      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/db2d757d6c4d4dc4c6c1140d3a7e61bf8af0ed75/docs/media/treemap.gif"
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/487f327b157b05ec1b13d1d42062314a9a950dce/media/filetree-shimmer.gif",
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/487f327b157b05ec1b13d1d42062314a9a950dce/docs/media/preview.gif",
+      "https://raw.githubusercontent.com/data-goblin/claude-code-filetree/487f327b157b05ec1b13d1d42062314a9a950dce/docs/media/treemap.gif"
     ]
   },
   {
@@ -643,7 +643,7 @@
     "name": "hal-grammar-check",
     "repo": "vinta/hal-9000",
     "path": "plugins/hal-grammar-check",
-    "commit": "19cad08e447242107f8915184695945977db7b6e",
+    "commit": "1b746e8d86372ce3ea1b526196acf7aa2fea5093",
     "marketplace": "hal-9000",
     "license": "MIT",
     "category": "flow",
@@ -1282,7 +1282,7 @@
     "name": "glass",
     "repo": "rashedInt32/glass",
     "path": ".",
-    "commit": "04af1c97431ad89655483028d28fd77d93d69644",
+    "commit": "a7442e1438a8d83f906d20baab3428a75b6ed2ce",
     "marketplace": "glass",
     "license": "MIT",
     "category": "read",
@@ -1294,9 +1294,9 @@
       "Painted tool rows and turn headers"
     ],
     "images": [
-      "https://raw.githubusercontent.com/rashedInt32/glass/04af1c97431ad89655483028d28fd77d93d69644/docs/shots/tarnish.png",
-      "https://raw.githubusercontent.com/rashedInt32/glass/04af1c97431ad89655483028d28fd77d93d69644/docs/shots/overprint.png",
-      "https://raw.githubusercontent.com/rashedInt32/glass/04af1c97431ad89655483028d28fd77d93d69644/docs/shots/ironbow.png"
+      "https://raw.githubusercontent.com/rashedInt32/glass/a7442e1438a8d83f906d20baab3428a75b6ed2ce/docs/shots/tarnish.png",
+      "https://raw.githubusercontent.com/rashedInt32/glass/a7442e1438a8d83f906d20baab3428a75b6ed2ce/docs/shots/overprint.png",
+      "https://raw.githubusercontent.com/rashedInt32/glass/a7442e1438a8d83f906d20baab3428a75b6ed2ce/docs/shots/ironbow.png"
     ]
   },
   {
@@ -1388,7 +1388,7 @@
     "name": "figures",
     "repo": "natsukium/claude-code-figures-plugin",
     "path": ".",
-    "commit": "7c542ad7a227af34259b35c366cae27327090ed1",
+    "commit": "f497d9eabd46893bbda064112dc7084c852a8518",
     "marketplace": "figures",
     "license": "Apache-2.0",
     "category": "read",
@@ -1399,8 +1399,8 @@
       "Works in kitty-graphics terminals"
     ],
     "images": [
-      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/7c542ad7a227af34259b35c366cae27327090ed1/docs/demo.png",
-      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/7c542ad7a227af34259b35c366cae27327090ed1/docs/figures-pane.png"
+      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/f497d9eabd46893bbda064112dc7084c852a8518/docs/demo.png",
+      "https://raw.githubusercontent.com/natsukium/claude-code-figures-plugin/f497d9eabd46893bbda064112dc7084c852a8518/docs/figures-pane.png"
     ]
   },
   {
